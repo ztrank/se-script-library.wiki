@@ -42,7 +42,7 @@ You can configure the broadcasting behavior in the CustomData of the Programmabl
 * `bForceBroadcast`: (bool) Forces sending the broadcast message even if a unicast receiver is provided
 
 ### Message Data
-The message data sent is of type `MyTuple<string, int, double, MyTuple<bool, bool>, MyTuple<bool, bool>>` and can be converted using the `Airlock.Common.AirlockStatusMessage.FromData` static method. If you need to manually convert it here is an explanation of the values:
+The message data sent is of type `MyTuple<string, int, double, MyTuple<bool, bool>, MyTuple<bool, bool>>` and can be converted using the `Airlock.Common.AirlockStatusMessage.FromMessage` static method. If you need to manually convert it here is an explanation of the values:
 
 * item1: (string) Name of the airlock
 * item2: (int) Integer representing the `Airlock.Common.AirlockState` enum (0: Pressurized, 1: Pressurizing, 2: Depressurizing, 3: Depressurized)
@@ -53,3 +53,15 @@ The message data sent is of type `MyTuple<string, int, double, MyTuple<bool, boo
 * item5: (MyTuple<bool, bool>) Status of exterior doors
    * item1: (bool) Exterior Doors Open
    * item2: (bool) Exterior Doors Locked
+
+## External Commands
+By default, the block will accept external commands over IGC. You can disable this in the `[input]` section of the CustomData by setting `bAllowExternalCommands` to `false`. By default, it listens for the `airlock-command` tag, but you can set this with the setting `sExternalCommandTag` to a string value.
+
+### External Command Data
+The data expected must be in form `MyTuple<string, string, string>` with the following schema:
+
+* item1: (string) Name of the airlock
+* item2: (string) Command to run. Options include `cycle`, `cancel`, and `release`
+* item3: (string) Additional arguments
+
+You can use the `Airlock.Common.AirlockCommandMessage.ToData` method to convert a message into sendable data.
