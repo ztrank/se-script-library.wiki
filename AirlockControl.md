@@ -41,14 +41,15 @@ You can configure the broadcasting behavior in the CustomData of the Programmabl
 * `sTransmissionDistance`: (string) Controls the distance for broadcast transmissions. Does not impact unicast transmissions. Possible options include: `CurentConstruct`(default), `AntennaRelay`, `ConnectedConstructs`, `TransmissionDistanceMax`
 * `bForceBroadcast`: (bool) Forces sending the broadcast message even if a unicast receiver is provided
 
-### Broadcast Data
-The broadcast data is in ini format so it can be read by using the MyIni class. Data will be organized into sections for each airlock with an index number as their section header. The index number may change so do not rely on it.
+### Message Data
+The message data sent is of type `MyTuple<string, int, double, MyTuple<bool, bool>, MyTuple<bool, bool>>` and can be converted using the `Airlock.Common.AirlockStatusMessage.FromData` static method. If you need to manually convert it here is an explanation of the values:
 
-[#]
-* `sName`: (string) Name of the airlock
-* `sStatus`: (string) Status of the Airlock, possible values: `Pressurized`, `Pressurizing`, `Depressurizing`, `Depressurized`
-* `dOxygenFillRatio`: (double) Fill Ratio of the oxygen tanks. Range 0-1
-* `bInteriorDoorsOpen`: (bool) true if any interior door is open
-* `bExteriorDoorsOpen`: (bool) true if any exterior door is open
-* `bInteriorDoorsLocked`: (bool) true if all interior doors are locked
-* `bExteriorDoorsLocked`: (bool) true if all exterior doors are locked
+* item1: (string) Name of the airlock
+* item2: (int) Integer representing the `Airlock.Common.AirlockState` enum (0: Pressurized, 1: Pressurizing, 2: Depressurizing, 3: Depressurized)
+* item3: (double) Oxygen Fill Ratio (0-1)
+* item4: (MyTuple<bool, bool>) Status of interior doors
+   * item1: (bool) Interior Doors Open
+   * item2: (bool) Interior Doors Locked
+* item5: (MyTuple<bool, bool>) Status of exterior doors
+   * item1: (bool) Exterior Doors Open
+   * item2: (bool) Exterior Doors Locked
