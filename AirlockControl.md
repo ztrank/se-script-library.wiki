@@ -1,7 +1,7 @@
 # AirlockControl
 ## Programmable Block Setup
 1. Create at least one airlock.
-1. (Optional) Set CustomData on the Programmable Block for controlling the IGC Transmission of the airlock state.
+1. (Optional) Set CustomData on the Programmable Block for controlling the IGC Transmission of the airlock state. See [Status Updates](#status-updates)
 1. Recompile the Programmable Block
 
 ## Airlock Setup
@@ -31,3 +31,24 @@ This is for manual override of an airlock. Use with caution! This could cause de
 
 Example: `release "My Port Airlock" -exterior` will manually release the exterior door without cycling.
   
+## Status Updates
+Every 100 ticks (UpdateType.Update100) this script sends or broadcasts the status of the airlocks. By default, it will broadcast to the current construct (same ship) with tag `airlock-status`. You can configure this behavior in the Programmable Block's CustomData.
+
+### Configuring Broadcast
+You can configure the broadcasting behavior in the CustomData of the Programmable block for this script. All the following options must be put in a `[output]` section.
+* `sReceiverName`: (string) Name of the block to send a unicast message to. If this block is found it will prevent sending a broadcast message.
+* `sTag`: (string) Name of the tag for the message. Defaults to `airlock-status`
+* `sTransmissionDistance`: (string) Controls the distance for broadcast transmissions. Does not impact unicast transmissions. Possible options include: `CurentConstruct`(default), `AntennaRelay`, `ConnectedConstructs`, `TransmissionDistanceMax`
+* `bForceBroadcast`: (bool) Forces sending the broadcast message even if a unicast receiver is provided
+
+### Broadcast Data
+The broadcast data is in ini format so it can be read by using the MyIni class. Data will be organized into sections for each airlock with an index number as their section header. The index number may change so do not rely on it.
+
+[#]
+* `sName`: (string) Name of the airlock
+* `sStatus`: (string) Status of the Airlock
+* `dOxygenFillRatio`: (double) Fill Ratio of the oxygen tanks
+* `bInteriorDoorsOpen`: (bool) true if any interior door is open
+* `bExteriorDoorsOpen`: (bool) true if any exterior door is open
+* `bInteriorDoorsLocked`: (bool) true if all interior doors are locked
+* `bExteriorDoorsLocked`: (bool) true if all exterior doors are locked
