@@ -46,8 +46,8 @@ The broadcast data is in ini format so it can be read by using the MyIni class. 
 
 [#]
 * `sName`: (string) Name of the airlock
-* `sStatus`: (string) Status of the Airlock
-* `dOxygenFillRatio`: (double) Fill Ratio of the oxygen tanks
+* `sStatus`: (string) Status of the Airlock, possible values: `Pressurized`, `Pressurizing`, `Depressurizing`, `Depressurized`
+* `dOxygenFillRatio`: (double) Fill Ratio of the oxygen tanks. Range 0-1
 * `bInteriorDoorsOpen`: (bool) true if any interior door is open
 * `bExteriorDoorsOpen`: (bool) true if any exterior door is open
 * `bInteriorDoorsLocked`: (bool) true if all interior doors are locked
